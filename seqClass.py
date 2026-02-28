@@ -13,12 +13,12 @@ if len(sys.argv) == 1:
 
 args = parser.parse_args()
 
-# Checks whether the sequence is DNA or RNA or neither
-args.seq = args.seq.upper()                 # Note we just added this line
-if re.search('^[ACGTU]+$', args.seq):
-    if re.search('T', args.seq):
+# Checks whether the sequence is DNA or RNA or neither. Considers all variations according to the IUPAC code.
+args.seq = args.seq.upper()
+if re.search('^[ACGTURYSWKMBDHVN.-]+$', args.seq): # adds IUPAC code
+    if re.search('T', args.seq) and not re.search('U', args.seq): # avoids finding sequences that accidentally might have a mix of T and U. Clearly identified DNA
         print ('The sequence is DNA')
-    elif re.search('U', args.seq):
+    elif re.search('U', args.seq) and not re.search('T', args.seq): # avoids finding sequences that accidentally might have a mix of T and U. Clearly identified DNA
         print ('The sequence is RNA')
     else:
         print ('The sequence can be DNA or RNA')
